@@ -13,7 +13,7 @@
  *    nothing that needs protecting from script.
  */
 
-export const CONSENT_VERSION = 1; // bump when categories or trackers change to re-ask everyone
+export const CONSENT_VERSION = 2; // bump when categories or trackers change to re-ask everyone
 export const CONSENT_MAX_AGE_SECONDS = 60 * 60 * 24 * 180;
 export const OPEN_PREFERENCES_EVENT = "bt:open-cookie-preferences";
 
@@ -43,7 +43,7 @@ export const CATEGORIES = [
     id: "marketing",
     label: "Marketing",
     description:
-      "Our marketing platform (Marketing Manager, served from mkmpages.burhanitechnologies.com) records page visits so we can measure campaigns and follow up on enquiries.",
+      "Marketing Manager (served from mkmpages.burhanitechnologies.com) records page visits to measure campaigns. Leadster powers the website chat and uses cookies to track widget views and interactions.",
   },
 ];
 

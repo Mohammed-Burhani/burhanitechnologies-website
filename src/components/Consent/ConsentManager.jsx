@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import { Cookie } from "@phosphor-icons/react";
 import {
   Dialog,
@@ -65,7 +66,28 @@ export default function ConsentManager() {
   return (
     <>
       {consent?.analytics && <AnalyticsTracker />}
-      {consent?.marketing && <MarketingTracker />}
+      {consent?.marketing && (
+        <>
+          <MarketingTracker />
+          <Script id="leadster-widget" strategy="afterInteractive">
+            {`
+              (function () {
+                try {
+                  const head = document.head || document.getElementsByTagName("head")[0];
+                  const script = document.createElement("script");
+                  script.setAttribute("src", "https://cdn.leadster.com.br/neurolead/neurolead.min.js");
+                  script.setAttribute("charset", "UTF-8");
+                  script.defer = true;
+                  window.neuroleadId = "OK9n6X1NRTgnItFfFOYbNopkZ";
+                  head.appendChild(script);
+                } catch {
+                  // Keep the page usable if the widget cannot initialize.
+                }
+              })();
+            `}
+          </Script>
+        </>
+      )}
 
       {consent === null && !preferencesOpen && (
         <section
@@ -75,8 +97,8 @@ export default function ConsentManager() {
           <h2 className="text-base font-semibold text-white">Your cookie choices</h2>
           <p className="mt-2 text-sm leading-relaxed text-zinc-300">
             We always use the cookies that keep the site working and the contact form safe. With your
-            permission we also use analytics and marketing cookies to see which pages are read. Nothing
-            optional loads until you choose. See our{" "}
+            permission, we use analytics and marketing cookies to measure visits and enable Leadster
+            chat. See our{" "}
             <Link href="/privacy-policy" className="underline underline-offset-4 hover:text-white">
               privacy policy
             </Link>
